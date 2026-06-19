@@ -319,6 +319,10 @@
 </footer>
 
 <script>
+// ── API Key ─────────────────────────────────────────────────────────
+// Get a free key at: https://console.anthropic.com
+const API_KEY = 'YOUR_ANTHROPIC_API_KEY_HERE';
+
 // ── State ──────────────────────────────────────────────────────────
 let topic = 'Python Basics';
 let difficulty = 'medium';
@@ -477,7 +481,12 @@ MANDATORY: End EVERY response with this exact JSON on its own line (no code fenc
 
   const resp = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': API_KEY,
+      'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-direct-browser-access': 'true'
+    },
     body: JSON.stringify({
       model: 'claude-sonnet-4-6',
       max_tokens: 1000,
@@ -505,6 +514,10 @@ MANDATORY: End EVERY response with this exact JSON on its own line (no code fenc
 // ── Send message ─────────────────────────────────────────────────────
 async function sendText(text) {
   if (loading) return;
+  if (API_KEY === 'YOUR_ANTHROPIC_API_KEY_HERE') {
+    addBotMsg('⚠️ <strong>API key not set!</strong><br>Open <code>index.html</code>, find <code>const API_KEY = ...</code> near the top of the script, and replace it with your key from <a href="https://console.anthropic.com" target="_blank" style="color:var(--teal)">console.anthropic.com</a>');
+    return;
+  }
   loading = true;
   document.getElementById('quick-replies').innerHTML = '';
   document.getElementById('send-btn').disabled = true;
